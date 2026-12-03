@@ -9,8 +9,8 @@ const videos = [
   {title: 'AI Ecosys Video', id: 'rnsWH6Ca6A8', type: 'AI video', ratio: 'portrait'},
   {title: 'Jaguar Ad Using AI', id: 'fIzQwzJaHjY', type: 'AI advertisement', ratio: 'landscape'},
   {title: 'Short-form video', id: 'qGWHdWI_q8g', type: 'YouTube Short', ratio: 'portrait'},
-  {title: 'Ecosys Storm Dance', id: 'Dd5zPipqcxb', type: 'Instagram', ratio: 'landscape', platform: 'instagram', thumbnail: 'images/instagram-dance.jpg'},
-  {title: 'Ecosys Laundry Pods', id: 'Del1IlJOmsk', type: 'Instagram', ratio: 'portrait', platform: 'instagram', thumbnail: 'images/instagram-laundry.jpg'}
+  {title: 'Ecosys Storm Dance', id: 'x8A5OIEhBdU', type: 'Advertisement', ratio: 'landscape'},
+  {title: 'Ecosys Laundry Pods', id: 't7wO_eundKA', type: 'Advertisement', ratio: 'portrait'}
 ];
 const grid = document.querySelector('#videos');
 for (const [ratio, label] of [['landscape', 'Landscape'], ['portrait', 'Portrait']]) {
