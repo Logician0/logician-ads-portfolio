@@ -9,8 +9,8 @@ const videos = [
   {title: 'AI Ecosys Video', id: 'rnsWH6Ca6A8', type: 'AI video', ratio: 'portrait'},
   {title: 'Jaguar Ad Using AI', id: 'fIzQwzJaHjY', type: 'AI advertisement', ratio: 'landscape'},
   {title: 'Short-form video', id: 'qGWHdWI_q8g', type: 'YouTube Short', ratio: 'portrait'},
-  {title: 'Instagram Reel', id: 'Dd5zPipqcxb', type: 'Instagram', ratio: 'portrait', platform: 'instagram'},
-  {title: 'Instagram Reel', id: 'Del1IlJOmsk', type: 'Instagram', ratio: 'portrait', platform: 'instagram'}
+  {title: 'Ecosys Storm Dance', id: 'Dd5zPipqcxb', type: 'Instagram', ratio: 'landscape', platform: 'instagram', thumbnail: 'images/instagram-dance.jpg'},
+  {title: 'Ecosys Laundry Pods', id: 'Del1IlJOmsk', type: 'Instagram', ratio: 'portrait', platform: 'instagram', thumbnail: 'images/instagram-laundry.jpg'}
 ];
 const grid = document.querySelector('#videos');
 for (const [ratio, label] of [['landscape', 'Landscape'], ['portrait', 'Portrait']]) {
@@ -20,7 +20,9 @@ for (const [ratio, label] of [['landscape', 'Landscape'], ['portrait', 'Portrait
   videos.filter(video => video.ratio === ratio).forEach(video => {
     const card = document.createElement('article'); card.className = 'card';
     if (video.platform === 'instagram') {
-      const frame = document.createElement('iframe'); frame.src = `https://www.instagram.com/reel/${video.id}/embed/`; frame.title = video.title; frame.loading = 'lazy'; frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; frame.allowFullscreen = true; card.append(frame);
+      const button = document.createElement('button'); button.className = 'thumbnail'; button.type = 'button'; button.setAttribute('aria-label', `Open ${video.title} on Instagram`);
+      const img = document.createElement('img'); img.src = video.thumbnail; img.alt = ''; img.loading = 'lazy'; button.append(img);
+      button.addEventListener('click', () => window.open(`https://www.instagram.com/reel/${video.id}/`, '_blank', 'noopener,noreferrer')); card.append(button);
     } else {
       const button = document.createElement('button'); button.className = 'thumbnail'; button.type = 'button'; button.setAttribute('aria-label', `Play ${video.title}`);
       const img = document.createElement('img'); img.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`; img.alt = ''; img.loading = 'lazy';
